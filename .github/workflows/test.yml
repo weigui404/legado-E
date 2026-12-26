@@ -45,8 +45,8 @@ jobs:
           fetch-depth: 20
       - id: set-ver
         run: |
-          echo "version=$(date -d "8 hour" -u +3.%y.%m%d%H)" >> $GITHUB_OUTPUT
-          echo "versionL=$(date -d "8 hour" -u +3.%y.%m%d%H%M)" >> $GITHUB_OUTPUT
+          echo "version=$(date -d "8 hour" -u +3.%y)" >> $GITHUB_OUTPUT
+          echo "versionL=$(date -d "8 hour" -u +3.%y)" >> $GITHUB_OUTPUT
       - id: check
         run: |
           if [ -n "${{ secrets.LANZOU_ID }}" ]; then
@@ -199,9 +199,9 @@ jobs:
           mkdir -p ${{ github.workspace }}/apk/
           for file in `ls ${{ github.workspace }}/app/build/outputs/apk/*/*/*.apk`; do
             if [ "${{ env.type }}" == 'release' ]; then
-              mv "$file" ${{ github.workspace }}/apk/legado_测试版_${{ env.VERSIONL }}_$typeName.apk
+              mv "$file" ${{ github.workspace }}/apk/legado_测试版_${{ env.VERSIONL }}.apk
             else
-              mv "$file" ${{ github.workspace }}/apk/legado_正式版_${{ env.VERSIONL }}_$typeName.apk
+              mv "$file" ${{ github.workspace }}/apk/legado_正式版_${{ env.VERSIONL }}.apk
             fi
           done
           echo "移动mapping文件"
